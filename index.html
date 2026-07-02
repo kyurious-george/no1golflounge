@@ -438,7 +438,7 @@
     #detailOverlay.open { display: flex; }
     .detail-inner {
       display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-      max-width: 1100px; width: 100%; max-height: 88vh;
+      width: 1100px; height: 700px;
       border: 1px solid var(--border);
       overflow: hidden;
     }
@@ -477,7 +477,7 @@
     }
     .detail-pricing-label {
       font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-      color: rgba(255,255,255,.45);
+      color: var(--white);
     }
     .detail-pricing-value {
       font-family: var(--serif); font-size: 22px; font-weight: 300;
@@ -523,9 +523,9 @@
       display: flex; align-items: center; gap: 16px;
     }
     @media (max-width: 760px) {
-      .detail-inner { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
-      .detail-img { height: 240px; }
-      .detail-content { border-left: none; border-top: 1px solid var(--border); padding: 36px 28px; }
+      .detail-inner { grid-template-columns: 1fr; width: 100%; height: auto; overflow-y: auto; max-height: 90vh; }
+      .detail-img { height: 240px; flex-shrink: 0; }
+      .detail-content { border-left: none; border-top: 1px solid var(--border); padding: 36px 28px; overflow-y: visible; height: auto; }
       #detailOverlay, #roomsOverlay { padding: 16px; }
     }
 
@@ -735,10 +735,10 @@
       <h3 class="exp-card-title">Golfzon Simulators</h3>
       <p class="exp-card-text">Eleven state-of-the-art Golfzon simulator bays, each with ultra-high-definition projection and precision ball-tracking. Play the world's most iconic courses without leaving Centreville.</p>
     </div>
-    <div class="exp-card exp-card--link reveal reveal-delay-1" id="privateRoomsCard" role="button" tabindex="0" aria-label="Learn more about Private Rooms">
+    <div class="exp-card exp-card--link reveal reveal-delay-1" id="privateRoomsCard" role="button" tabindex="0" aria-label="Learn more about Private Spaces">
       <div class="exp-num">02</div>
-      <h3 class="exp-card-title">Private Rooms</h3>
-      <p class="exp-card-text">Book one of our fully private bays for a corporate outing, birthday event, or an intimate group round. Premium and VIP rooms available, each with full service.</p>
+      <h3 class="exp-card-title">Private Spaces</h3>
+      <p class="exp-card-text">In one of our fully private spaces, host a corporate outing, celebrate a birthday, or enjoy a group round — all with full food and drink service.</p>
       <span class="exp-card-cta">Learn More ↗</span>
     </div>
     <div class="exp-card exp-card--link reveal reveal-delay-2" id="drivingRangeCard" role="button" tabindex="0" aria-label="Learn more about the Driving Range">
@@ -1054,19 +1054,20 @@
       <img src="driving-range.png" alt="The Driving Range at No.1 Golf Lounge" />
     </div>
     <div class="detail-content">
-      <div class="detail-label"><span class="rule"></span> The Experience</div>
-      <h2 class="detail-title">The<br /><em>Driving</em><br />Range</h2>
+      <div class="detail-label"><span class="rule"></span> The Range</div>
+      <h2 class="detail-title">Driving<br /><em>Range</em></h2>
       <p class="detail-desc">The Driving Range at No.1 Golf Lounge features Golfzon GDR simulators designed for focused practice and realistic course play. This area is best suited for single player use and provides accurate ball data to support skill development and performance improvement.</p>
       <div class="detail-pricing">
         <div class="detail-pricing-row">
-          <span class="detail-pricing-label">Non-Peak Time</span>
+          <div><span class="detail-pricing-label">Non-Peak Hours</span><div style="font-size:11px; font-weight:500; opacity:.45; margin-top:3px; letter-spacing:.14em; text-transform:uppercase;">10am–3pm, Mon–Fri</div></div>
           <span class="detail-pricing-value">$30.00 / hr</span>
         </div>
         <div class="detail-pricing-row">
-          <span class="detail-pricing-label">Peak Time</span>
+          <div><span class="detail-pricing-label">Peak Hours</span><div style="font-size:11px; font-weight:500; opacity:.45; margin-top:3px; letter-spacing:.14em; text-transform:uppercase;">3pm–close, Mon–Fri &amp; All day, Sat–Sun</div></div>
           <span class="detail-pricing-value">$35.00 / hr</span>
         </div>
       </div>
+      <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--outline" style="align-self:flex-start;">Book Now</a>
     </div>
   </div>
 </div>
@@ -1075,19 +1076,20 @@
 <div id="roomsOverlay" role="dialog" aria-modal="true" aria-label="Private Rooms">
   <button class="detail-close" id="roomsClose" aria-label="Close">✕</button>
   <div class="detail-inner">
-    <div class="detail-img">
-      <img id="roomImg" src="room-premium1.png" alt="Premium Room 1" />
+    <div class="detail-img" id="roomImgWrap">
+      <img id="roomImg" src="room-premium1.png" alt="Premium Room 1" style="height:100%;" />
+      <img id="roomImg2" src="" alt="" style="display:none; height:50%; border-top:1px solid rgba(255,255,255,.12);" />
     </div>
     <div class="detail-content">
-      <div class="detail-label"><span class="rule"></span> Private Rooms</div>
+      <div class="detail-label"><span class="rule"></span> Private Spaces</div>
       <h2 class="detail-title" id="roomTitle">Premium<br /><em>Room 1</em></h2>
-      <p class="detail-desc" id="roomDesc">Premium Room 1 is our largest private simulator room at No.1 Golf Lounge. The room features a Golfzon Vision Plus simulator and accommodates up to six players. With space for approximately ten to twelve guests, it is ideal for group play, parties, and events. A television is included to enhance the overall experience.</p>
+      <p class="detail-desc" id="roomDesc">Premium Room 1 is our largest private simulator room at No.1 Golf Lounge. The room features a Golfzon Vision Plus simulator and accommodates up to six players. With space for approximately ten to twelve guests, it is ideal for group play, parties, and events. Select streaming services are available on the TV.</p>
       <div class="detail-pricing">
         <div class="detail-pricing-row">
-          <span class="detail-pricing-label">Per Hour</span>
           <span class="detail-pricing-value" id="roomPrice">$80.00 / hr</span>
         </div>
       </div>
+      <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--outline" style="align-self:flex-start;">Book Now</a>
       <div class="rooms-nav">
         <button class="menu-arrow" id="roomPrev" aria-label="Previous">&#8592;</button>
         <div class="menu-dots" id="roomDots"></div>
@@ -1157,24 +1159,17 @@
       price: '$80.00 / hr',
     },
     {
-      img:   'room-2-5.png',
-      alt:   'Private Room 2 & 3',
-      title: 'Private Rooms<br /><em>2 &amp; 3</em>',
-      desc:  'Private Rooms 2 and 3 offer a cozy and comfortable simulator experience at No.1 Golf Lounge. Each room features the Golfzon Vision Plus simulator and accommodates up to six players, with space for up to eight guests.',
-      price: '$60.00 / hr',
-    },
-    {
       img:   'room-3-4.png',
-      alt:   'Private Room 4 & 5',
-      title: 'Private Rooms<br /><em>4 &amp; 5</em>',
-      desc:  'Private Rooms 4 and 5 offer a cozy and comfortable simulator experience at No.1 Golf Lounge. Each room features the Golfzon Vision Plus simulator and accommodates up to six players, with space for up to eight guests. These rooms are also suitable for left-handed players.',
+      alt:   'Private Rooms',
+      title: 'Private<br /><em>Rooms</em>',
+      desc:  'Our private rooms each feature a Golfzon Vision Plus simulator and accommodate up to six players, with space for up to eight guests. Rooms 2 and 3 can be connected into a single space, as can Rooms 4 and 5 — great for larger groups. Rooms 2 and 5 are right-handed only; Rooms 3 and 4 are left-handed friendly.',
       price: '$60.00 / hr',
     },
     {
       img:   'room-bay6.png',
       alt:   'Premium Bay 6',
       title: 'Premium<br /><em>Bay 6</em>',
-      desc:  'Premium Bay 6 offers an open simulator experience at No.1 Golf Lounge. The bay features the Golfzon Vision Plus simulator and accommodates up to six players. Located near the bar, the open layout and additional space make it well suited for larger groups and social gatherings.',
+      desc:  'Premium Bay 6 offers an open simulator experience at No.1 Golf Lounge. The bay features the Golfzon Vision Plus simulator and accommodates up to six players. Located near the bar, the open layout and additional space make it well-suited for larger groups and social gatherings.',
       price: '$80.00 / hr',
     },
   ];
@@ -1197,8 +1192,20 @@
   function setRoom(n) {
     roomPage = n;
     const r = rooms[n];
+    const roomImg2 = document.getElementById('roomImg2');
     roomImg.src = r.img;
     roomImg.alt = r.alt;
+    if (r.img2) {
+      roomImg2.src = r.img2;
+      roomImg2.alt = r.alt;
+      roomImg2.style.display = 'block';
+      roomImg.style.height = '50%';
+      roomImg.style.boxShadow = '0 8px 24px rgba(0,0,0,.8)';
+    } else {
+      roomImg2.style.display = 'none';
+      roomImg.style.height = '100%';
+      roomImg.style.boxShadow = 'none';
+    }
     roomTitle.innerHTML = r.title;
     roomDesc.textContent = r.desc;
     roomPrice.textContent = r.price;
@@ -1297,10 +1304,25 @@
   // Form submit
   document.getElementById('contactForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const btn = e.target.querySelector('button[type=submit]');
-    btn.textContent = 'Message Sent';
-    btn.style.opacity = '.6';
-    btn.disabled = true;
+    const fname   = document.getElementById('fname').value;
+    const lname   = document.getElementById('lname').value;
+    const email   = document.getElementById('email').value;
+    const phone   = document.getElementById('phone').value;
+    const inquiry = document.getElementById('inquiry').value;
+    const message = document.getElementById('message').value;
+
+    const subject = encodeURIComponent((inquiry || 'General Inquiry') + ' — ' + fname + ' ' + lname);
+    const body = encodeURIComponent(
+      'Hello No.1 Golf Lounge,\n\n' +
+      message + '\n\n' +
+      '—\n' +
+      fname + ' ' + lname + '\n' +
+      email + '\n' +
+      (phone ? phone + '\n' : '') +
+      (inquiry ? 'Re: ' + inquiry : '')
+    );
+
+    window.location.href = 'mailto:no1golflounge@gmail.com?subject=' + subject + '&body=' + body;
   });
 </script>
 </body>
