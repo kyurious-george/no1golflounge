@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    h1 em, h2 em { font-style: normal; }
 
     :root {
       --black: #000;
@@ -120,7 +121,6 @@
       line-height: .92;
       letter-spacing: -.01em;
     }
-    .hero-title em { font-style: italic; }
     .hero-bottom {
       display: flex; align-items: flex-end; justify-content: space-between;
     }
@@ -155,7 +155,6 @@
       line-height: 1.1;
       letter-spacing: -.01em;
     }
-    #about .about-headline em { font-style: italic; }
     #about .about-body { display: flex; flex-direction: column; gap: 24px; }
     #about .about-body p { font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--gray-600); }
     #about .about-stats {
@@ -182,7 +181,6 @@
       font-family: var(--serif); font-size: clamp(40px, 5vw, 80px);
       font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
     }
-    .exp-headline em { font-style: italic; }
     .exp-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.55); }
     .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .exp-card {
@@ -250,7 +248,6 @@
       font-weight: 300; line-height: 1.0; letter-spacing: -.01em;
       margin-bottom: 28px;
     }
-    .bar-headline em { font-style: italic; }
     .bar-text { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.55); margin-bottom: 48px; }
     .bar-offerings { display: flex; flex-direction: column; gap: 0; }
     .bar-item { padding: 20px 0; border-top: 1px solid var(--border); }
@@ -271,7 +268,6 @@
       font-family: var(--serif); font-size: clamp(40px, 5vw, 76px);
       font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
     }
-    .mem-headline em { font-style: italic; }
     .mem-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--gray-600); }
     .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-dark); border: 1px solid var(--border-dark); }
     .mem-card {
@@ -307,7 +303,6 @@
       font-family: var(--serif); font-size: clamp(40px, 5vw, 76px);
       font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
     }
-    .school-headline em { font-style: italic; }
     .school-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.55); }
     .school-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .instructor {
@@ -341,7 +336,6 @@
       font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
       margin-bottom: 28px;
     }
-    .events-headline em { font-style: italic; }
     .events-subtext { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.45); margin-bottom: 40px; }
     .league-list { display: flex; flex-direction: column; gap: 0; }
     .league-item {
@@ -376,7 +370,6 @@
       font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
       margin-bottom: 28px;
     }
-    .reserve-headline em { font-style: italic; }
     .reserve-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--gray-600); margin-bottom: 48px; }
     .info-block { display: flex; flex-direction: column; gap: 28px; }
     .info-item {}
@@ -471,7 +464,6 @@
       font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
       margin-bottom: 28px;
     }
-    .detail-title em { font-style: italic; }
     .detail-desc {
       font-size: 15px; font-weight: 300; line-height: 1.85;
       color: rgba(255,255,255,.6);
@@ -608,7 +600,8 @@
       .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
       .form-row { grid-template-columns: 1fr; }
       .nav-phone { display: none; }
-      .exp-image-row { height: 280px; }
+      .exp-image-row { height: auto; grid-template-columns: 1fr; }
+      .exp-image-row .exp-img { height: 280px; }
       .nav-links { display: none; }
       .nav-toggle { display: flex; }
     }
@@ -617,6 +610,8 @@
       .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
       #about .about-stats { grid-template-columns: 1fr 1fr; }
       .mem-grid { grid-template-columns: 1fr; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .hero-actions .btn { padding: 10px 20px; font-size: 10px; letter-spacing: .1em; white-space: nowrap; }
     }
 
     /* ── MOBILE NAV ── */
@@ -648,7 +643,6 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#bar">Bar &amp; Kitchen</a></li>
     <li><a href="#membership">Membership</a></li>
-    <li><a href="#school">Golf School</a></li>
     <li><a href="#events">Events</a></li>
   </ul>
   <div class="nav-cta">
@@ -667,7 +661,6 @@
   <a href="#experience" class="mobile-link">Experience</a>
   <a href="#bar" class="mobile-link">Bar &amp; Kitchen</a>
   <a href="#membership" class="mobile-link">Membership</a>
-  <a href="#school" class="mobile-link">Golf School</a>
   <a href="#events" class="mobile-link">Events</a>
   <a href="#reserve" class="mobile-link">Reserve</a>
 </div>
@@ -758,7 +751,7 @@
   <div class="exp-image-row">
     <div class="exp-img">
       <img src="room-premium1.png" alt="Golf simulator bay" />
-      <span class="exp-img-label">Simulator Bay</span>
+      <span class="exp-img-label">Private Room</span>
     </div>
     <div class="exp-img">
       <img src="driving-range.png" alt="Driving Range" />
@@ -784,7 +777,7 @@
           <span class="label">Full Service Bar</span>
         </div>
         <h2 class="bar-headline">Crafted<br /><em>drinks,</em><br />elevated<br />nights</h2>
-        <p class="bar-text">Our full-service bar pairs premium top-shelf spirits with handcrafted cocktails designed to complement the game. Order from the bay and let service come to you — or settle in at the bar while you watch the action unfold on the simulators.</p>
+        <p class="bar-text">Our full-service bar pairs premium top-shelf spirits with handcrafted cocktails designed to complement the game. Order from the bay and let service come to you — or settle in at the bar and catch your favorite sports team on one of our big screens.</p>
       </div>
       <div>
         <div class="bar-offerings">
@@ -797,16 +790,15 @@
             <div class="bar-item-desc">Curated selection of whiskey, bourbon, vodka &amp; more</div>
           </div>
           <div class="bar-item">
-            <div class="bar-item-name">Full Kitchen Menu</div>
-            <div class="bar-item-desc">Chef-prepared bites and mains delivered to your bay</div>
+            <div class="bar-item-name">Signature Kitchen Menu</div>
+            <div class="bar-item-desc">Freshly prepared bites and mains delivered to your bay</div>
           </div>
           <div class="bar-item">
-            <div class="bar-item-name">Private Bay Service</div>
-            <div class="bar-item-desc">Full table service available in all private rooms</div>
+            <div class="bar-item-name">Full Venue Service</div>
+            <div class="bar-item-desc">Food and drinks delivered to wherever you play</div>
           </div>
         </div>
         <div class="bar-footer">
-          <span class="bar-note">Kitchen open during all operating hours</span>
           <button class="btn btn--outline" id="menuBtn">View Menu</button>
         </div>
       </div>
@@ -822,7 +814,7 @@
   </div>
   <div class="mem-intro">
     <h2 class="mem-headline reveal">Play more.<br />Pay <em>less.</em><br />Always.</h2>
-    <p class="mem-desc reveal reveal-delay-1">Our membership tiers are built for golfers who want unlimited access to the game. Choose the plan that fits your pace — every tier includes complimentary range time, discounts on private rooms, and priority booking.</p>
+    <p class="mem-desc reveal reveal-delay-1">Our membership tiers are built for golfers who want unlimited access to the game. Choose the plan that fits your pace — every tier includes complimentary range time and discounts on private rooms.</p>
   </div>
   <div class="mem-grid">
     <div class="mem-card reveal">
@@ -836,7 +828,7 @@
         <li>90 minutes free driving range daily</li>
         <li>50% off additional range time</li>
         <li>1-hour private room voucher included</li>
-        <li>Member-only booking priority</li>
+        <li>Member-only booking priority</li> 
       </ul>
       <div class="mem-cta">
         <a href="https://clients.uschedule.com/no1golflounge/Product/MembershipDetail/9167" target="_blank" class="btn btn--outline-dark" style="width: 100%; text-align: center;">Get Started</a>
@@ -882,56 +874,6 @@
   </div>
 </section>
 
-<!-- GOLF SCHOOL -->
-<section id="school" class="section section--dark">
-  <div class="section-header reveal">
-    <span class="rule"></span>
-    <span class="label">Golf School</span>
-  </div>
-  <div class="school-top">
-    <h2 class="school-headline reveal">Where<br />Technology<br /><em>Meets</em><br />Performance</h2>
-    <div class="reveal reveal-delay-1">
-      <p class="school-desc">Learn from PGA-certified professionals using the same simulator technology we use for play. Whether you're a beginner building your swing or a seasoned player eliminating flaws, our instructors bring precision and passion to every lesson.</p>
-      <a href="#reserve" class="btn btn--outline" style="margin-top: 32px; display: inline-block;">Book a Lesson</a>
-    </div>
-  </div>
-  <div class="school-grid">
-    <div class="instructor exp-card--link reveal" data-instructor="0" role="button" tabindex="0">
-      <div class="instructor-photo">
-        <img src="instructor-sam.png" alt="Sam Jung" />
-      </div>
-      <div class="instructor-info">
-        <div class="instructor-name">Sam Jung</div>
-        <div class="instructor-role">Director of Golf</div>
-        <span class="exp-card-cta" style="margin-top:10px;">View Profile ↗</span>
-      </div>
-    </div>
-    <div class="instructor exp-card--link reveal reveal-delay-1" data-instructor="1" role="button" tabindex="0">
-      <div class="instructor-photo">
-        <img src="instructor-weiwei.png" alt="WeiWei Gao" />
-      </div>
-      <div class="instructor-info">
-        <div class="instructor-name">WeiWei Gao</div>
-        <div class="instructor-role">Golf Professional</div>
-        <span class="exp-card-cta" style="margin-top:10px;">View Profile ↗</span>
-      </div>
-    </div>
-    <div class="instructor exp-card--link reveal reveal-delay-2" data-instructor="2" role="button" tabindex="0">
-      <div class="instructor-photo">
-        <img src="instructor-jaehoon.png" alt="Jaehoon Chung" />
-      </div>
-      <div class="instructor-info">
-        <div class="instructor-name">Jaehoon Chung</div>
-        <div class="instructor-role">Golf Professional</div>
-        <span class="exp-card-cta" style="margin-top:10px;">View Profile ↗</span>
-      </div>
-    </div>
-  </div>
-  <div class="school-pga reveal">
-    <span class="rule"></span>
-    <span class="school-pga-text">Proud affiliate of the PGA of America — our instructors are certified professionals committed to your improvement.</span>
-  </div>
-</section>
 
 <!-- EVENTS -->
 <section id="events" class="section section--black">
@@ -942,22 +884,22 @@
   <div class="events-layout">
     <div>
       <h2 class="events-headline reveal">Built on<br /><em>community</em></h2>
-      <p class="events-subtext reveal">From weekly leagues to seasonal tournaments, No.1 Golf Lounge keeps the competitive spirit alive year-round. Join a league, host a private event, or simply show up and play.</p>
+      <p class="events-subtext reveal">From private events to seasonal leagues, No.1 Golf Lounge keeps people connected year-round.</p>
       <div class="league-list reveal">
-        <div class="league-item">
-          <div>
-            <div class="league-name">No.1 Golf League</div>
-            <div class="league-dates">Recurring — Season Results Available</div>
-          </div>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLScRsXQbzAgpdBO25JEy0HSR6gifnPVyy-oAlHvj1E2uGQadOA/viewform" target="_blank" class="league-status" style="text-decoration:none;">Sign Up</a>
-        </div>
-        <div class="league-item">
+         <div class="league-item">
           <div>
             <div class="league-name">Private Events</div>
             <div class="league-dates">Corporate outings, birthdays, group play</div>
           </div>
-          <a href="#reserve" class="league-status" style="text-decoration:none;">Inquire</a>
+          <a href="#reserve" class="league-status" style="text-decoration:none; align-self: center;">Inquire</a>
         </div>
+        <div class="league-item">
+          <div>
+            <div class="league-name">No.1 Golf League</div>
+            <div class="league-dates">Stay tuned for next season</div>
+          </div>
+        </div>
+       
       </div>
       <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--outline" style="margin-top: 40px; display: inline-block;">View All Events</a>
     </div>
@@ -989,19 +931,15 @@
           <div class="info-item-label">Contact</div>
           <div class="info-item-val">
             <a href="tel:5715914455" style="display:block;">571-591-4455</a>
-            <a href="mailto:info@no1golflounge.com" style="display:block; font-size:14px; color:var(--gray-600);">info@no1golflounge.com</a>
+            <a href="mailto:no1golflounge@gmail.com" style="display:block; font-size:14px; color:var(--gray-600);">no1golflounge@gmail.com</a>
           </div>
         </div>
         <div class="info-item">
           <div class="info-item-label">Hours of Operation</div>
-          <div class="hours-grid">
-            <div class="hours-row"><span class="hours-day">Sunday</span><span>10am – 10pm</span></div>
-            <div class="hours-row"><span class="hours-day">Monday</span><span>10am – 12am</span></div>
-            <div class="hours-row"><span class="hours-day">Tuesday</span><span>10am – 12am</span></div>
-            <div class="hours-row"><span class="hours-day">Wednesday</span><span>10am – 12am</span></div>
-            <div class="hours-row"><span class="hours-day">Thursday</span><span>10am – 12am</span></div>
-            <div class="hours-row"><span class="hours-day">Friday</span><span>10am – 2am</span></div>
-            <div class="hours-row"><span class="hours-day">Saturday</span><span>10am – 2am</span></div>
+          <div class="hours-grid" style="grid-template-columns: 1fr;">
+            <div class="hours-row"><span class="hours-day">Sun</span><span>10am – 10pm</span></div>
+            <div class="hours-row"><span class="hours-day">Mon – Thu</span><span>10am – 12am</span></div>
+            <div class="hours-row"><span class="hours-day">Fri – Sat</span><span>10am – 2am</span></div>
           </div>
         </div>
       </div>
@@ -1073,7 +1011,6 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#bar">Bar &amp; Kitchen</a></li>
         <li><a href="#membership">Membership</a></li>
-        <li><a href="#school">Golf School</a></li>
         <li><a href="#events">Events</a></li>
       </ul>
     </div>
@@ -1082,7 +1019,7 @@
       <div class="footer-contact-items">
         <div class="footer-contact-item">5938 Centreville Crest Lane<br />Centreville, VA 20121</div>
         <div class="footer-contact-item"><a href="tel:5715914455">571-591-4455</a></div>
-        <div class="footer-contact-item"><a href="mailto:info@no1golflounge.com">info@no1golflounge.com</a></div>
+        <div class="footer-contact-item"><a href="mailto:no1golflounge@gmail.com">no1golflounge@gmail.com</a></div>
       </div>
     </div>
     <div>
@@ -1108,48 +1045,6 @@
   </div>
 </footer>
 
-<!-- INSTRUCTOR OVERLAY -->
-<div id="instructorOverlay" role="dialog" aria-modal="true" aria-label="Instructor Profile">
-  <button class="detail-close" id="instructorClose" aria-label="Close">✕</button>
-  <div class="detail-inner instructor-detail-inner">
-    <div class="detail-img">
-      <img id="instrImg" src="instructor-sam.png" alt="Sam Jung" />
-    </div>
-    <div class="detail-content">
-      <div class="detail-label"><span class="rule"></span> Golf School</div>
-      <h2 class="detail-title" id="instrName">Sam Jung</h2>
-      <div class="instr-role" id="instrRole">Director of Golf</div>
-      <div class="instr-cert" id="instrCert">PGA Associate Level 3</div>
-      <p class="instr-bio" id="instrBio"></p>
-      <div class="instr-contact">
-        <a class="instr-link" id="instrEmail" href="mailto:Jungsamwork@gmail.com">Jungsamwork@gmail.com</a>
-        <a class="instr-link instr-insta" id="instrInsta" href="https://www.instagram.com/samjunggolf" target="_blank" aria-label="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-      </div>
-      <div class="instr-rates">
-        <div class="instr-rates-group">
-          <div class="instr-rates-title">Adult</div>
-          <div class="instr-rate-row"><span>1 Hour</span><span id="instrA1">$175</span></div>
-          <div class="instr-rate-row"><span>5 Lesson Package</span><span id="instrA5">$750</span></div>
-          <div class="instr-rate-row"><span>10 Lesson Package</span><span id="instrA10">$1,250</span></div>
-        </div>
-        <div class="instr-rates-group">
-          <div class="instr-rates-title">Junior <span style="font-weight:300;opacity:.5">(17 &amp; Under)</span></div>
-          <div class="instr-rate-row"><span>1 Hour</span><span id="instrJ1">$150</span></div>
-          <div class="instr-rate-row"><span>5 Lesson Package</span><span id="instrJ5">$675</span></div>
-          <div class="instr-rate-row"><span>10 Lesson Package</span><span id="instrJ10">$1,200</span></div>
-        </div>
-      </div>
-      <div class="instr-note" id="instrNote">Outdoor lessons available — email Sam for more info.</div>
-      <div class="rooms-nav">
-        <button class="menu-arrow" id="instrPrev" aria-label="Previous">&#8592;</button>
-        <div class="menu-dots" id="instrDots"></div>
-        <button class="menu-arrow" id="instrNext" aria-label="Next">&#8594;</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- DRIVING RANGE OVERLAY -->
 <div id="detailOverlay" role="dialog" aria-modal="true" aria-label="Driving Range">
@@ -1251,99 +1146,6 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   revealEls.forEach(el => observer.observe(el));
 
-  // Instructor overlay
-  const instructors = [
-    {
-      img: 'instructor-sam.png', name: 'Sam Jung', role: 'Director of Golf',
-      cert: 'PGA Associate Level 3',
-      email: 'Jungsamwork@gmail.com', insta: 'https://www.instagram.com/samjunggolf',
-      bio: 'Sam Jung is the Director of Golf at No.1 Golf Lounge, where performance, precision, and professionalism define the standard. With over 15 years of competitive experience at the highest levels of the game, Sam brings a rare combination of elite playing insight and disciplined coaching structure.\n\nHis background includes competing at a top-ranked Division I program and extensive experience across junior, collegiate, and professional golf throughout a lifelong pursuit of excellence.\n\nSam\'s coaching philosophy is results-driven and intentional. Every lesson is built around clear objectives, repeatable swing blueprints, and on-course decision-making that translates directly to lower scores.',
-      a1: '$175', a5: '$750', a10: '$1,250',
-      j1: '$150', j5: '$675', j10: '$1,200',
-      note: 'Outdoor lessons available — email Sam for more info.',
-    },
-    {
-      img: 'instructor-weiwei.png', name: 'WeiWei Gao', role: 'Golf Professional',
-      cert: 'PGA Associate Level 1',
-      email: 'goingmywei63@gmail.com', insta: 'https://www.instagram.com/going.my.wei/',
-      bio: 'WeiWei, a lifelong golfer, developed a passion for the sport at a young age, competing in various tournaments and winning multiple awards and accolades.\n\nA graduate of the University of Virginia, WeiWei was on the men\'s golf team from 2017–2021. He has a deep understanding of the sport and continues to play both for enjoyment and in competition while pursuing the PGA Tour.\n\nWeiWei is excited to help golfers of all skill levels improve their swing and technique.',
-      a1: '$150', a5: '$625', a10: '$1,000',
-      j1: '$125', j5: '$500', j10: '$750',
-      note: '',
-    },
-    {
-      img: 'instructor-jaehoon.png', name: 'Jaehoon Chung', role: 'Golf Professional',
-      cert: 'USGTF Certified Golf Instructor',
-      email: 'yekids@naver.com', insta: '',
-      bio: 'Jaehoon is a certified USGTF member with 15 years of golfing experience and 3 years of professional teaching experience in South Korea. He focuses on providing a stable and tailored learning environment for every student, believing that a solid foundation is the key to enjoying this lifelong sport.\n\nBy combining a deep understanding of the game with modern technology, Jaehoon helps golfers of all ages — from beginners to juniors — develop a swing that is both effective and comfortable.',
-      a1: '$135', a5: '$600', a10: '$950',
-      j1: '$110', j5: '$450', j10: '$700',
-      note: '',
-    },
-  ];
-  let instrPage = 0;
-  const instrOverlay = document.getElementById('instructorOverlay');
-  const instrPrev    = document.getElementById('instrPrev');
-  const instrNext    = document.getElementById('instrNext');
-  const instrDots    = document.getElementById('instrDots');
-
-  instructors.forEach((_, i) => {
-    const d = document.createElement('div');
-    d.className = 'menu-dot' + (i === 0 ? ' active' : '');
-    instrDots.appendChild(d);
-  });
-
-  function setInstructor(n) {
-    instrPage = n;
-    const r = instructors[n];
-    document.getElementById('instrImg').src   = r.img;
-    document.getElementById('instrImg').alt   = r.name;
-    document.getElementById('instrName').textContent = r.name;
-    document.getElementById('instrRole').textContent = r.role;
-    document.getElementById('instrCert').textContent = r.cert;
-    document.getElementById('instrBio').textContent = r.bio;
-    const emailEl = document.getElementById('instrEmail');
-    emailEl.textContent = r.email; emailEl.href = 'mailto:' + r.email;
-    const instaEl = document.getElementById('instrInsta');
-    if (r.insta) { instaEl.href = r.insta; instaEl.style.display = ''; }
-    else { instaEl.style.display = 'none'; }
-    document.getElementById('instrA1').textContent  = r.a1;
-    document.getElementById('instrA5').textContent  = r.a5;
-    document.getElementById('instrA10').textContent = r.a10;
-    document.getElementById('instrJ1').textContent  = r.j1;
-    document.getElementById('instrJ5').textContent  = r.j5;
-    document.getElementById('instrJ10').textContent = r.j10;
-    const noteEl = document.getElementById('instrNote');
-    noteEl.textContent = r.note; noteEl.style.display = r.note ? '' : 'none';
-    instrDots.querySelectorAll('.menu-dot').forEach((d, i) => d.classList.toggle('active', i === n));
-    instrPrev.disabled = n === 0;
-    instrNext.disabled = n === instructors.length - 1;
-  }
-
-  function openInstructor(n) {
-    setInstructor(n);
-    instrOverlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeInstructor() {
-    instrOverlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('[data-instructor]').forEach(el => {
-    el.addEventListener('click', () => openInstructor(+el.dataset.instructor));
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInstructor(+el.dataset.instructor); });
-  });
-  document.getElementById('instructorClose').addEventListener('click', closeInstructor);
-  instrOverlay.addEventListener('click', e => { if (e.target === instrOverlay) closeInstructor(); });
-  instrPrev.addEventListener('click', () => setInstructor(instrPage - 1));
-  instrNext.addEventListener('click', () => setInstructor(instrPage + 1));
-  document.addEventListener('keydown', e => {
-    if (!instrOverlay.classList.contains('open')) return;
-    if (e.key === 'Escape') closeInstructor();
-    if (e.key === 'ArrowLeft'  && instrPage > 0) setInstructor(instrPage - 1);
-    if (e.key === 'ArrowRight' && instrPage < instructors.length - 1) setInstructor(instrPage + 1);
-  });
 
   // Private rooms overlay
   const rooms = [
