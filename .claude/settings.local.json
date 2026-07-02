@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.pendry.com)",
+      "WebFetch(domain:www.no1golflounge.com)",
+      "Bash(cp /Users/kyuminpark/.claude/image-cache/2a6bb5c1-d826-4745-9ee2-ffb07151f871/7.png /Users/kyuminpark/Developer/code/projects/no1golf/room-premium1.png)",
+      "Bash(cp /Users/kyuminpark/.claude/image-cache/2a6bb5c1-d826-4745-9ee2-ffb07151f871/9.png /Users/kyuminpark/Developer/code/projects/no1golf/room-2-5.png)",
+      "Bash(cp /Users/kyuminpark/.claude/image-cache/2a6bb5c1-d826-4745-9ee2-ffb07151f871/11.png /Users/kyuminpark/Developer/code/projects/no1golf/room-3-4.png)",
+      "Bash(cp /Users/kyuminpark/.claude/image-cache/2a6bb5c1-d826-4745-9ee2-ffb07151f871/13.png /Users/kyuminpark/Developer/code/projects/no1golf/room-bay6.png)"
+    ]
+  }
+}

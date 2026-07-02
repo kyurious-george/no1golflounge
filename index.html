@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No.1 Golf Lounge — The Home of Premium Golf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000;
+      --white: #fff;
+      --off-white: #f7f7f7;
+      --gray-100: #ebebeb;
+      --gray-400: #999;
+      --gray-600: #555;
+      --gray-800: #1a1a1a;
+      --border: rgba(255,255,255,.12);
+      --border-dark: rgba(0,0,0,.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --nav-h: 80px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ── UTILITIES ── */
+    .label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .rule { display: block; width: 40px; height: 1px; background: currentColor; opacity: .35; }
+    .rule--full { width: 100%; }
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .btn--white { background: var(--white); color: var(--black); }
+    .btn--white:hover { background: var(--gray-100); }
+    .btn--outline { border: 1px solid rgba(255,255,255,.55); color: var(--white); }
+    .btn--outline:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+    .btn--outline-dark { border: 1px solid rgba(0,0,0,.4); color: var(--black); }
+    .btn--outline-dark:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(0,0,0,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo-img { height: 48px; width: auto; display: block; object-fit: contain; }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-links a {
+      font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { display: flex; align-items: center; gap: 20px; }
+    .nav-phone { font-size: 11px; letter-spacing: .08em; color: rgba(255,255,255,.5); }
+    .nav-book { font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; padding: 10px 24px; border: 1px solid rgba(255,255,255,.4); color: var(--white); transition: all .25s; }
+    .nav-book:hover { background: var(--white); color: var(--black); }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-toggle span { display: block; width: 24px; height: 1px; background: var(--white); transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('hero.png') center/cover no-repeat;
+      filter: grayscale(100%);
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.97) 0%, rgba(0,0,0,.75) 40%, rgba(0,0,0,.35) 75%, rgba(0,0,0,.15) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      width: 100%; padding: 0 48px 72px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .hero-eyebrow { display: flex; align-items: center; gap: 16px; }
+    .hero-eyebrow .label { color: rgba(255,255,255,.6); }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(56px, 9vw, 140px);
+      font-weight: 300;
+      line-height: .92;
+      letter-spacing: -.01em;
+    }
+    .hero-title em { font-style: italic; }
+    .hero-bottom {
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .hero-tagline {
+      font-family: var(--serif);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,.75);
+      max-width: 360px;
+      line-height: 1.5;
+    }
+    .hero-actions { display: flex; gap: 12px; }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 120px 48px; }
+    .section--white { background: var(--white); color: var(--black); }
+    .section--off { background: var(--off-white); color: var(--black); }
+    .section--dark { background: var(--gray-800); color: var(--white); }
+    .section--black { background: var(--black); color: var(--white); }
+    .section-header { display: flex; align-items: center; gap: 20px; margin-bottom: 64px; }
+    .section-header .label { color: var(--gray-400); }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    #about .about-headline {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.5vw, 68px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -.01em;
+    }
+    #about .about-headline em { font-style: italic; }
+    #about .about-body { display: flex; flex-direction: column; gap: 24px; }
+    #about .about-body p { font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--gray-600); }
+    #about .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border-dark); border: 1px solid var(--border-dark);
+      margin-top: 48px;
+    }
+    .stat {
+      background: var(--white); padding: 32px 24px;
+    }
+    .stat-num {
+      font-family: var(--serif); font-size: 48px; font-weight: 300; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label { font-size: 11px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-600); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--black); }
+    .exp-intro {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: end; margin-bottom: 80px;
+    }
+    .exp-headline {
+      font-family: var(--serif); font-size: clamp(40px, 5vw, 80px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+    }
+    .exp-headline em { font-style: italic; }
+    .exp-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.55); }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .exp-card {
+      padding: 48px 36px; background: var(--black);
+      transition: background .3s;
+      position: relative; overflow: hidden;
+    }
+    .exp-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--white); transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .exp-card:hover::after { transform: scaleX(1); }
+    .exp-card:hover { background: var(--gray-800); }
+    .exp-num { font-family: var(--serif); font-size: 72px; font-weight: 300; line-height: 1; color: rgba(255,255,255,.1); margin-bottom: 24px; }
+    .exp-card-title { font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 16px; }
+    .exp-card-text { font-size: 14px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.5); }
+    .exp-image-row {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      margin-top: 1px; height: 420px;
+    }
+    .exp-img { overflow: hidden; position: relative; }
+    .exp-img img { filter: grayscale(100%); transition: transform .6s ease; }
+    .exp-img:hover img { transform: scale(1.04); }
+    .exp-img::before, .exp-img::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 280px; z-index: 1; pointer-events: none;
+    }
+    .exp-img:first-child::before {
+      left: 0;
+      background: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    }
+    .exp-img:first-child::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    }
+    .exp-img:last-child::before {
+      left: 0;
+      background: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    }
+    .exp-img:last-child::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    }
+    .exp-img-label {
+      position: absolute; bottom: 24px; left: 24px; z-index: 2;
+      font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+    }
+
+    /* ── BAR & KITCHEN ── */
+    #bar { background: var(--black); }
+    .bar-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 700px; border: 1px solid var(--border); }
+    .bar-image { position: relative; overflow: hidden; }
+    .bar-image img { filter: grayscale(100%); transition: transform .6s ease; height: 100%; }
+    .bar-image:hover img { transform: scale(1.04); }
+    .bar-content {
+      padding: 72px 64px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-left: 1px solid var(--border);
+    }
+    .bar-overline { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; }
+    .bar-headline {
+      font-family: var(--serif); font-size: clamp(44px, 4.5vw, 76px);
+      font-weight: 300; line-height: 1.0; letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+    .bar-headline em { font-style: italic; }
+    .bar-text { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.55); margin-bottom: 48px; }
+    .bar-offerings { display: flex; flex-direction: column; gap: 0; }
+    .bar-item { padding: 20px 0; border-top: 1px solid var(--border); }
+    .bar-item:last-child { border-bottom: 1px solid var(--border); }
+    .bar-item-name { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 4px; }
+    .bar-item-desc { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.45); letter-spacing: .04em; }
+    .bar-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; }
+    .bar-note { font-size: 11px; color: rgba(255,255,255,.35); letter-spacing: .08em; }
+
+    /* ── MEMBERSHIP ── */
+    #membership { background: var(--white); color: var(--black); }
+    #membership .section-header .label { color: var(--gray-600); }
+    .mem-intro {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: end; margin-bottom: 72px;
+    }
+    .mem-headline {
+      font-family: var(--serif); font-size: clamp(40px, 5vw, 76px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+    }
+    .mem-headline em { font-style: italic; }
+    .mem-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--gray-600); }
+    .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-dark); border: 1px solid var(--border-dark); }
+    .mem-card {
+      padding: 56px 44px; background: var(--white);
+      display: flex; flex-direction: column;
+      transition: background .3s;
+    }
+    .mem-card:hover { background: var(--off-white); }
+    .mem-card--featured { background: var(--black); color: var(--white); position: relative; }
+    .mem-card--featured:hover { background: var(--gray-800); }
+    .mem-tier { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 20px; }
+    .mem-card--featured .mem-tier { color: rgba(255,255,255,.45); }
+    .mem-price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+    .mem-price { font-family: var(--serif); font-size: 56px; font-weight: 300; line-height: 1; }
+    .mem-price-period { font-size: 13px; font-weight: 300; color: var(--gray-400); }
+    .mem-card--featured .mem-price-period { color: rgba(255,255,255,.45); }
+    .mem-divider { width: 100%; height: 1px; background: var(--border-dark); margin: 32px 0; }
+    .mem-card--featured .mem-divider { background: var(--border); }
+    .mem-features { list-style: none; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .mem-features li { font-size: 13px; font-weight: 300; line-height: 1.5; color: var(--gray-600); display: flex; align-items: flex-start; gap: 10px; }
+    .mem-card--featured .mem-features li { color: rgba(255,255,255,.6); }
+    .mem-features li::before { content: '—'; opacity: .35; flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+    .mem-cta { margin-top: 40px; }
+    .mem-badge { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 4px 14px; background: var(--white); color: var(--black); white-space: nowrap; }
+
+    /* ── GOLF SCHOOL ── */
+    #school { background: var(--gray-800); color: var(--white); }
+    .school-top {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: end; margin-bottom: 72px;
+    }
+    .school-headline {
+      font-family: var(--serif); font-size: clamp(40px, 5vw, 76px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+    }
+    .school-headline em { font-style: italic; }
+    .school-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.55); }
+    .school-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .instructor {
+      background: var(--gray-800); padding: 0;
+      transition: background .3s;
+    }
+    .instructor:hover { background: #222; }
+    .instructor-photo { height: 380px; overflow: hidden; position: relative; background: #111; }
+    .instructor-photo img { filter: grayscale(100%); transition: transform .5s; }
+    .instructor:hover .instructor-photo img { transform: scale(1.04); }
+    .instructor-photo .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    }
+    .photo-placeholder span {
+      font-family: var(--serif); font-size: 72px; font-weight: 300;
+      color: rgba(255,255,255,.08);
+    }
+    .instructor-info { padding: 32px 28px; border-top: 1px solid var(--border); }
+    .instructor-name { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 6px; }
+    .instructor-role { font-size: 11px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+    .school-pga { display: flex; align-items: center; gap: 16px; margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--border); }
+    .school-pga-text { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.45); letter-spacing: .04em; }
+
+    /* ── EVENTS ── */
+    #events { background: var(--black); }
+    .events-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .events-headline {
+      font-family: var(--serif); font-size: clamp(40px, 5vw, 76px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+    .events-headline em { font-style: italic; }
+    .events-subtext { font-size: 15px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,.45); margin-bottom: 40px; }
+    .league-list { display: flex; flex-direction: column; gap: 0; }
+    .league-item {
+      padding: 28px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+    }
+    .league-item:last-child { border-bottom: 1px solid var(--border); }
+    .league-name { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 6px; }
+    .league-dates { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.4); letter-spacing: .06em; }
+    .league-status {
+      font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 14px; border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.6);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .events-aside { display: flex; flex-direction: column; gap: 32px; }
+    .events-quote {
+      font-family: var(--serif); font-size: clamp(28px, 3.5vw, 52px);
+      font-style: italic; font-weight: 300; line-height: 1.2;
+      color: rgba(255,255,255,.25);
+      padding-bottom: 32px; border-bottom: 1px solid var(--border);
+    }
+    .events-image { height: 320px; overflow: hidden; }
+    .events-image img { filter: grayscale(100%); transition: transform .5s; }
+    .events-image:hover img { transform: scale(1.04); }
+
+    /* ── RESERVE ── */
+    #reserve { background: var(--white); color: var(--black); }
+    .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .reserve-left {}
+    .reserve-headline {
+      font-family: var(--serif); font-size: clamp(40px, 5vw, 76px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+    .reserve-headline em { font-style: italic; }
+    .reserve-desc { font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--gray-600); margin-bottom: 48px; }
+    .info-block { display: flex; flex-direction: column; gap: 28px; }
+    .info-item {}
+    .info-item-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 10px; }
+    .info-item-val { font-family: var(--serif); font-size: 18px; font-weight: 400; line-height: 1.5; }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 300; color: var(--gray-600); padding: 6px 0; border-bottom: 1px solid var(--border-dark); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-weight: 400; }
+    .reserve-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gray-600); }
+    .form-group input, .form-group textarea, .form-group select {
+      font-family: var(--sans); font-size: 14px; font-weight: 300;
+      background: var(--off-white); border: 1px solid var(--border-dark);
+      padding: 14px 16px; color: var(--black); outline: none;
+      transition: border-color .2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--black); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-note { font-size: 11px; font-weight: 300; color: var(--gray-400); line-height: 1.6; }
+    .form-submit { margin-top: 8px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: var(--white); padding: 80px 48px 48px; border-top: 1px solid var(--border); }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 64px; padding-bottom: 64px; border-bottom: 1px solid var(--border); }
+    .footer-brand {}
+    .footer-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 16px; }
+    .footer-logo em { font-style: italic; font-weight: 300; }
+    .footer-tagline { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.4); line-height: 1.6; max-width: 240px; margin-bottom: 28px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45); padding: 8px 14px; border: 1px solid var(--border); transition: all .25s; }
+    .footer-social a:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+    .footer-col-title { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.55); transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-contact-items { display: flex; flex-direction: column; gap: 12px; }
+    .footer-contact-item { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.55); line-height: 1.5; }
+    .footer-contact-item a:hover { color: var(--white); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 32px; }
+    .footer-copy { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.25); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.25); transition: color .2s; }
+    .footer-legal a:hover { color: rgba(255,255,255,.6); }
+
+    /* ── EXP CARD LINK ── */
+    .exp-card--link { cursor: pointer; }
+    .exp-card--link:focus-visible { outline: 1px solid rgba(255,255,255,.5); }
+    .exp-card-cta {
+      display: inline-block; margin-top: 24px;
+      font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.45); transition: color .2s;
+    }
+    .exp-card--link:hover .exp-card-cta { color: var(--white); }
+
+    /* ── DETAIL OVERLAY ── */
+    #detailOverlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.92); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+      padding: 48px;
+    }
+    #detailOverlay.open { display: flex; }
+    .detail-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      max-width: 1100px; width: 100%; max-height: 88vh;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .detail-img {
+      overflow: hidden; position: relative;
+    }
+    .detail-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(20%);
+    }
+    .detail-content {
+      background: var(--black); padding: 56px 52px;
+      display: flex; flex-direction: column; gap: 32px;
+      border-left: 1px solid var(--border); overflow-y: auto;
+    }
+    .detail-label {
+      font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.4); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .detail-title {
+      font-family: var(--serif); font-size: clamp(36px, 4vw, 58px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+    .detail-title em { font-style: italic; }
+    .detail-desc {
+      font-size: 15px; font-weight: 300; line-height: 1.85;
+      color: rgba(255,255,255,.6);
+    }
+    .detail-pricing {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .detail-pricing-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .detail-pricing-label {
+      font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+    }
+    .detail-pricing-value {
+      font-family: var(--serif); font-size: 22px; font-weight: 300;
+    }
+    .detail-close {
+      position: absolute; top: 24px; right: 28px;
+      background: none; border: 1px solid rgba(255,255,255,.25); color: var(--white);
+      font-size: 16px; width: 38px; height: 38px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; z-index: 10;
+    }
+    .detail-close:hover { background: var(--white); color: var(--black); }
+    #instructorOverlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.92); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 48px;
+    }
+    #instructorOverlay.open { display: flex; }
+    .instructor-detail-inner { max-width: 1000px; }
+    .instr-role { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 6px; }
+    .instr-cert { font-size: 11px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); }
+    .instr-contact { display: flex; gap: 16px; flex-wrap: wrap; }
+    .instr-link { font-size: 12px; font-weight: 400; letter-spacing: .08em; color: rgba(255,255,255,.55); border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+    .instr-link:hover { color: var(--white); border-color: var(--white); }
+    .instr-insta { border-bottom: none; padding-bottom: 0; display: flex; align-items: center; opacity: .55; transition: opacity .2s; }
+    .instr-insta:hover { opacity: 1; }
+    .instr-rates { display: flex; flex-direction: column; gap: 20px; }
+    .instr-rates-group { display: flex; flex-direction: column; gap: 0; }
+    .instr-rates-title { font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 8px; }
+    .instr-rate-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 300; color: rgba(255,255,255,.7); }
+    .instr-rate-row span:last-child { font-family: var(--serif); font-size: 16px; font-weight: 400; color: var(--white); }
+    .instr-bio { font-size: 13px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.55); white-space: pre-line; }
+    .instr-note { font-size: 12px; font-weight: 300; font-style: italic; color: rgba(255,255,255,.35); }
+
+    #roomsOverlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.92); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+      padding: 48px;
+    }
+    #roomsOverlay.open { display: flex; }
+    .rooms-nav {
+      display: flex; align-items: center; gap: 16px;
+    }
+    @media (max-width: 760px) {
+      .detail-inner { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+      .detail-img { height: 240px; }
+      .detail-content { border-left: none; border-top: 1px solid var(--border); padding: 36px 28px; }
+      #detailOverlay, #roomsOverlay { padding: 16px; }
+    }
+
+    /* ── MENU OVERLAY ── */
+    #menuOverlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.92); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    #menuOverlay.open { display: flex; }
+    .menu-overlay-inner {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px;
+      max-height: 92vh; padding: 0 16px;
+    }
+    .menu-img-wrap {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-img-wrap img {
+      display: block;
+      max-height: 78vh;
+      max-width: 80vw;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .menu-arrow {
+      flex-shrink: 0; width: 28px; height: 28px;
+      border: 1px solid rgba(255,255,255,.35); background: none; color: var(--white);
+      font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s;
+    }
+    .menu-arrow:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+    .menu-arrow:disabled { opacity: .2; cursor: default; }
+    .menu-arrow:disabled:hover { background: none; color: var(--white); border-color: rgba(255,255,255,.35); }
+    .menu-close {
+      position: fixed; top: 28px; right: 32px;
+      background: none; border: 1px solid rgba(255,255,255,.35); color: var(--white);
+      font-size: 18px; width: 44px; height: 44px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .menu-close:hover { background: var(--white); color: var(--black); }
+    .menu-nav {
+      display: flex; align-items: center; justify-content: center; gap: 20px;
+    }
+    .menu-dots { display: flex; gap: 8px; align-items: center; }
+    .menu-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,.25); transition: background .2s;
+    }
+    .menu-dot.active { background: var(--white); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 900px) {
+      .section { padding: 80px 28px; }
+      #nav { padding: 0 28px; }
+      .hero-content { padding: 0 28px 56px; }
+      #about .about-grid, .exp-intro, .mem-intro, .school-top,
+      .events-layout, .reserve-grid, .bar-grid { grid-template-columns: 1fr; gap: 40px; }
+      .bar-content { border-left: none; border-top: 1px solid var(--border); padding: 48px 28px; }
+      .exp-grid, .mem-grid, .school-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+      .exp-image-row { height: 280px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      #about .about-stats { grid-template-columns: 1fr 1fr; }
+      .mem-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── MOBILE NAV ── */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 99;
+      background: var(--black); display: none; flex-direction: column;
+      justify-content: center; align-items: center; gap: 32px;
+      padding: 48px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--serif); font-size: 36px; font-weight: 300;
+      color: var(--white); letter-spacing: .02em;
+    }
+    .mobile-menu a:hover { font-style: italic; }
+    .mobile-close {
+      position: absolute; top: 28px; right: 28px;
+      font-size: 28px; color: var(--white); cursor: pointer; background: none; border: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><img src="logo.png" alt="No.1 Golf Lounge" class="nav-logo-img" /></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#bar">Bar &amp; Kitchen</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#school">Golf School</a></li>
+    <li><a href="#events">Events</a></li>
+  </ul>
+  <div class="nav-cta">
+    <span class="nav-phone">571-591-4455</span>
+    <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="nav-book">Book Now</a>
+    <button class="nav-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#experience" class="mobile-link">Experience</a>
+  <a href="#bar" class="mobile-link">Bar &amp; Kitchen</a>
+  <a href="#membership" class="mobile-link">Membership</a>
+  <a href="#school" class="mobile-link">Golf School</a>
+  <a href="#events" class="mobile-link">Events</a>
+  <a href="#reserve" class="mobile-link">Reserve</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="rule"></span>
+      <span class="label">Centreville, Virginia</span>
+    </div>
+    <h1 class="hero-title">
+      The Home of<br /><em>Premium Golf</em>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-tagline">Eleven Golfzon simulators. A full bar. Elevated play — any hour of the day.</p>
+      <div class="hero-actions">
+        <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--white">Reserve a Bay</a>
+        <a href="#about" class="btn btn--outline">Discover More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section--white">
+  <div class="section-header reveal">
+    <span class="rule" style="background:var(--black);"></span>
+    <span class="label">About No.1</span>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <h2 class="about-headline">Where every<br />round is<br /><em>an event</em></h2>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">11</div>
+          <div class="stat-label">Golfzon Simulators</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Players Per Bay</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Private Rooms</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-body reveal reveal-delay-1">
+      <p>No.1 Golf Lounge is Northern Virginia's premier indoor golf destination — a place where the precision of the game meets the pleasure of a night out. Located in Centreville, we've built an environment that respects the sport and elevates the experience.</p>
+      <p>Our eleven Golfzon simulators deliver world-class ball-tracking data and photorealistic courses, whether you're a serious player chasing your handicap or a group of friends looking for a memorable evening. Every visit is attended by full bar and kitchen service, keeping the energy alive from the first tee to the last round.</p>
+      <a href="#experience" class="btn btn--outline-dark" style="margin-top:8px; align-self: flex-start;">Explore the Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section section--black">
+  <div class="section-header reveal">
+    <span class="rule"></span>
+    <span class="label">The Experience</span>
+  </div>
+  <div class="exp-intro">
+    <h2 class="exp-headline reveal">Precision<br />play in<br /><em>any weather</em></h2>
+    <p class="exp-desc reveal reveal-delay-1">From solo practice sessions to private group events, No.1 Golf Lounge offers the full spectrum of indoor golf — engineered for performance, designed for enjoyment.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-num">01</div>
+      <h3 class="exp-card-title">Golfzon Simulators</h3>
+      <p class="exp-card-text">Eleven state-of-the-art Golfzon simulator bays, each with ultra-high-definition projection and precision ball-tracking. Play the world's most iconic courses without leaving Centreville.</p>
+    </div>
+    <div class="exp-card exp-card--link reveal reveal-delay-1" id="privateRoomsCard" role="button" tabindex="0" aria-label="Learn more about Private Rooms">
+      <div class="exp-num">02</div>
+      <h3 class="exp-card-title">Private Rooms</h3>
+      <p class="exp-card-text">Book one of our fully private bays for a corporate outing, birthday event, or an intimate group round. Premium and VIP rooms available, each with full service.</p>
+      <span class="exp-card-cta">Learn More ↗</span>
+    </div>
+    <div class="exp-card exp-card--link reveal reveal-delay-2" id="drivingRangeCard" role="button" tabindex="0" aria-label="Learn more about the Driving Range">
+      <div class="exp-num">03</div>
+      <h3 class="exp-card-title">Driving Range</h3>
+      <p class="exp-card-text">Our Golfzon GDR simulator is purpose-built for practice. Accurate ball data, launch angles, and club path analysis help you refine your game session by session.</p>
+      <span class="exp-card-cta">Learn More ↗</span>
+    </div>
+  </div>
+  <div class="exp-image-row">
+    <div class="exp-img">
+      <img src="room-premium1.png" alt="Golf simulator bay" />
+      <span class="exp-img-label">Simulator Bay</span>
+    </div>
+    <div class="exp-img">
+      <img src="driving-range.png" alt="Driving Range" />
+      <span class="exp-img-label">Driving Range</span>
+    </div>
+  </div>
+</section>
+
+<!-- BAR & KITCHEN -->
+<section id="bar" class="section section--black" style="padding-top: 0;">
+  <div class="section-header reveal" style="padding-top: 80px;">
+    <span class="rule"></span>
+    <span class="label">Bar &amp; Kitchen</span>
+  </div>
+  <div class="bar-grid reveal">
+    <div class="bar-image">
+      <img src="bar.png" alt="No.1 Golf Lounge bar" />
+    </div>
+    <div class="bar-content">
+      <div>
+        <div class="bar-overline">
+          <span class="rule"></span>
+          <span class="label">Full Service Bar</span>
+        </div>
+        <h2 class="bar-headline">Crafted<br /><em>drinks,</em><br />elevated<br />nights</h2>
+        <p class="bar-text">Our full-service bar pairs premium top-shelf spirits with handcrafted cocktails designed to complement the game. Order from the bay and let service come to you — or settle in at the bar while you watch the action unfold on the simulators.</p>
+      </div>
+      <div>
+        <div class="bar-offerings">
+          <div class="bar-item">
+            <div class="bar-item-name">Handcrafted Cocktails</div>
+            <div class="bar-item-desc">Seasonal selections crafted with premium spirits</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-item-name">Top-Shelf Spirits</div>
+            <div class="bar-item-desc">Curated selection of whiskey, bourbon, vodka &amp; more</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-item-name">Full Kitchen Menu</div>
+            <div class="bar-item-desc">Chef-prepared bites and mains delivered to your bay</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-item-name">Private Bay Service</div>
+            <div class="bar-item-desc">Full table service available in all private rooms</div>
+          </div>
+        </div>
+        <div class="bar-footer">
+          <span class="bar-note">Kitchen open during all operating hours</span>
+          <button class="btn btn--outline" id="menuBtn">View Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="section section--white">
+  <div class="section-header reveal">
+    <span class="rule" style="background:var(--black);"></span>
+    <span class="label">Membership</span>
+  </div>
+  <div class="mem-intro">
+    <h2 class="mem-headline reveal">Play more.<br />Pay <em>less.</em><br />Always.</h2>
+    <p class="mem-desc reveal reveal-delay-1">Our membership tiers are built for golfers who want unlimited access to the game. Choose the plan that fits your pace — every tier includes complimentary range time, discounts on private rooms, and priority booking.</p>
+  </div>
+  <div class="mem-grid">
+    <div class="mem-card reveal">
+      <div class="mem-tier">Starter</div>
+      <div class="mem-price-row">
+        <span class="mem-price">$200</span>
+        <span class="mem-price-period">/ month</span>
+      </div>
+      <div class="mem-divider"></div>
+      <ul class="mem-features">
+        <li>90 minutes free driving range daily</li>
+        <li>50% off additional range time</li>
+        <li>1-hour private room voucher included</li>
+        <li>Member-only booking priority</li>
+      </ul>
+      <div class="mem-cta">
+        <a href="https://clients.uschedule.com/no1golflounge/Product/MembershipDetail/9167" target="_blank" class="btn btn--outline-dark" style="width: 100%; text-align: center;">Get Started</a>
+      </div>
+    </div>
+    <div class="mem-card mem-card--featured reveal reveal-delay-1">
+      <span class="mem-badge">Most Popular</span>
+      <div class="mem-tier">Pro</div>
+      <div class="mem-price-row">
+        <span class="mem-price">$250</span>
+        <span class="mem-price-period">/ month</span>
+      </div>
+      <div class="mem-divider"></div>
+      <ul class="mem-features">
+        <li>60 minutes free driving range daily</li>
+        <li>50% off additional range time</li>
+        <li>25% off all private room &amp; bay bookings</li>
+        <li>1-hour private room voucher included</li>
+        <li>Family Pro option available on request</li>
+      </ul>
+      <div class="mem-cta">
+        <a href="https://clients.uschedule.com/no1golflounge/Product/MembershipDetail/6848" target="_blank" class="btn btn--white" style="width: 100%; text-align: center;">Join Pro</a>
+      </div>
+    </div>
+    <div class="mem-card reveal reveal-delay-2">
+      <div class="mem-tier">Champion</div>
+      <div class="mem-price-row">
+        <span class="mem-price">$2,600</span>
+        <span class="mem-price-period">/ year</span>
+      </div>
+      <div class="mem-divider"></div>
+      <ul class="mem-features">
+        <li>60 minutes free driving range daily</li>
+        <li>50% off additional range time</li>
+        <li>50% off all private room &amp; bay bookings</li>
+        <li>1-hour private room voucher included</li>
+        <li>13 months for the price of 12</li>
+      </ul>
+      <div class="mem-cta">
+        <a href="https://clients.uschedule.com/no1golflounge/Product/MembershipDetail/6849" target="_blank" class="btn btn--outline-dark" style="width: 100%; text-align: center;">Go Champion</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOLF SCHOOL -->
+<section id="school" class="section section--dark">
+  <div class="section-header reveal">
+    <span class="rule"></span>
+    <span class="label">Golf School</span>
+  </div>
+  <div class="school-top">
+    <h2 class="school-headline reveal">Where<br />Technology<br /><em>Meets</em><br />Performance</h2>
+    <div class="reveal reveal-delay-1">
+      <p class="school-desc">Learn from PGA-certified professionals using the same simulator technology we use for play. Whether you're a beginner building your swing or a seasoned player eliminating flaws, our instructors bring precision and passion to every lesson.</p>
+      <a href="#reserve" class="btn btn--outline" style="margin-top: 32px; display: inline-block;">Book a Lesson</a>
+    </div>
+  </div>
+  <div class="school-grid">
+    <div class="instructor exp-card--link reveal" data-instructor="0" role="button" tabindex="0">
+      <div class="instructor-photo">
+        <img src="instructor-sam.png" alt="Sam Jung" />
+      </div>
+      <div class="instructor-info">
+        <div class="instructor-name">Sam Jung</div>
+        <div class="instructor-role">Director of Golf</div>
+        <span class="exp-card-cta" style="margin-top:10px;">View Profile ↗</span>
+      </div>
+    </div>
+    <div class="instructor exp-card--link reveal reveal-delay-1" data-instructor="1" role="button" tabindex="0">
+      <div class="instructor-photo">
+        <img src="instructor-weiwei.png" alt="WeiWei Gao" />
+      </div>
+      <div class="instructor-info">
+        <div class="instructor-name">WeiWei Gao</div>
+        <div class="instructor-role">Golf Professional</div>
+        <span class="exp-card-cta" style="margin-top:10px;">View Profile ↗</span>
+      </div>
+    </div>
+    <div class="instructor exp-card--link reveal reveal-delay-2" data-instructor="2" role="button" tabindex="0">
+      <div class="instructor-photo">
+        <img src="instructor-jaehoon.png" alt="Jaehoon Chung" />
+      </div>
+      <div class="instructor-info">
+        <div class="instructor-name">Jaehoon Chung</div>
+        <div class="instructor-role">Golf Professional</div>
+        <span class="exp-card-cta" style="margin-top:10px;">View Profile ↗</span>
+      </div>
+    </div>
+  </div>
+  <div class="school-pga reveal">
+    <span class="rule"></span>
+    <span class="school-pga-text">Proud affiliate of the PGA of America — our instructors are certified professionals committed to your improvement.</span>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="section section--black">
+  <div class="section-header reveal">
+    <span class="rule"></span>
+    <span class="label">Events &amp; Leagues</span>
+  </div>
+  <div class="events-layout">
+    <div>
+      <h2 class="events-headline reveal">Built on<br /><em>community</em></h2>
+      <p class="events-subtext reveal">From weekly leagues to seasonal tournaments, No.1 Golf Lounge keeps the competitive spirit alive year-round. Join a league, host a private event, or simply show up and play.</p>
+      <div class="league-list reveal">
+        <div class="league-item">
+          <div>
+            <div class="league-name">No.1 Golf League</div>
+            <div class="league-dates">Recurring — Season Results Available</div>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScRsXQbzAgpdBO25JEy0HSR6gifnPVyy-oAlHvj1E2uGQadOA/viewform" target="_blank" class="league-status" style="text-decoration:none;">Sign Up</a>
+        </div>
+        <div class="league-item">
+          <div>
+            <div class="league-name">Private Events</div>
+            <div class="league-dates">Corporate outings, birthdays, group play</div>
+          </div>
+          <a href="#reserve" class="league-status" style="text-decoration:none;">Inquire</a>
+        </div>
+      </div>
+      <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--outline" style="margin-top: 40px; display: inline-block;">View All Events</a>
+    </div>
+    <div class="events-aside reveal reveal-delay-1">
+      <div class="events-quote">"Good games. Great nights."</div>
+      <div class="events-image">
+        <img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=900&q=80" alt="Golf event" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve" class="section section--white">
+  <div class="section-header reveal">
+    <span class="rule" style="background:var(--black);"></span>
+    <span class="label">Reserve &amp; Contact</span>
+  </div>
+  <div class="reserve-grid">
+    <div class="reserve-left">
+      <h2 class="reserve-headline reveal">Book your<br /><em>experience</em></h2>
+      <p class="reserve-desc reveal">Ready to play? Reserve a simulator bay, inquire about membership, or reach out with any questions. Our team is available during all operating hours.</p>
+      <div class="info-block reveal">
+        <div class="info-item">
+          <div class="info-item-label">Location</div>
+          <div class="info-item-val">5938 Centreville Crest Lane<br />Centreville, VA 20121</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Contact</div>
+          <div class="info-item-val">
+            <a href="tel:5715914455" style="display:block;">571-591-4455</a>
+            <a href="mailto:info@no1golflounge.com" style="display:block; font-size:14px; color:var(--gray-600);">info@no1golflounge.com</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Hours of Operation</div>
+          <div class="hours-grid">
+            <div class="hours-row"><span class="hours-day">Sunday</span><span>10am – 10pm</span></div>
+            <div class="hours-row"><span class="hours-day">Monday</span><span>10am – 12am</span></div>
+            <div class="hours-row"><span class="hours-day">Tuesday</span><span>10am – 12am</span></div>
+            <div class="hours-row"><span class="hours-day">Wednesday</span><span>10am – 12am</span></div>
+            <div class="hours-row"><span class="hours-day">Thursday</span><span>10am – 12am</span></div>
+            <div class="hours-row"><span class="hours-day">Friday</span><span>10am – 2am</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span>10am – 2am</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <form class="reserve-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="First" />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Last" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="(000) 000-0000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inquiry">Inquiry Type</label>
+          <select id="inquiry">
+            <option value="">Select an option</option>
+            <option>Bay Reservation</option>
+            <option>Membership Information</option>
+            <option>Golf Lessons</option>
+            <option>Private Event</option>
+            <option>League Registration</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <p class="form-note">For immediate reservations, use our <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" style="text-decoration: underline;">online booking system</a>.</p>
+        <div class="form-submit">
+          <button type="submit" class="btn btn--white" style="background:var(--black); color:var(--white); width:100%; text-align:center;">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">No.<em>1</em> Golf Lounge</div>
+      <p class="footer-tagline">The Home of Premium Golf in Northern Virginia. Eleven simulators, a full bar, and endless rounds.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/no.1golflounge" target="_blank" aria-label="Instagram" style="display:flex;align-items:center;gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#bar">Bar &amp; Kitchen</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#school">Golf School</a></li>
+        <li><a href="#events">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <div class="footer-contact-items">
+        <div class="footer-contact-item">5938 Centreville Crest Lane<br />Centreville, VA 20121</div>
+        <div class="footer-contact-item"><a href="tel:5715914455">571-591-4455</a></div>
+        <div class="footer-contact-item"><a href="mailto:info@no1golflounge.com">info@no1golflounge.com</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Hours</div>
+      <div class="footer-contact-items">
+        <div class="footer-contact-item" style="font-size:12px; line-height:2;">
+          Sun: 10am – 10pm<br />
+          Mon–Thu: 10am – 12am<br />
+          Fri–Sat: 10am – 2am
+        </div>
+        <div style="margin-top:16px;">
+          <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--outline" style="padding: 10px 20px; font-size: 10px;">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 No.1 Golf Lounge. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<!-- INSTRUCTOR OVERLAY -->
+<div id="instructorOverlay" role="dialog" aria-modal="true" aria-label="Instructor Profile">
+  <button class="detail-close" id="instructorClose" aria-label="Close">✕</button>
+  <div class="detail-inner instructor-detail-inner">
+    <div class="detail-img">
+      <img id="instrImg" src="instructor-sam.png" alt="Sam Jung" />
+    </div>
+    <div class="detail-content">
+      <div class="detail-label"><span class="rule"></span> Golf School</div>
+      <h2 class="detail-title" id="instrName">Sam Jung</h2>
+      <div class="instr-role" id="instrRole">Director of Golf</div>
+      <div class="instr-cert" id="instrCert">PGA Associate Level 3</div>
+      <p class="instr-bio" id="instrBio"></p>
+      <div class="instr-contact">
+        <a class="instr-link" id="instrEmail" href="mailto:Jungsamwork@gmail.com">Jungsamwork@gmail.com</a>
+        <a class="instr-link instr-insta" id="instrInsta" href="https://www.instagram.com/samjunggolf" target="_blank" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+      <div class="instr-rates">
+        <div class="instr-rates-group">
+          <div class="instr-rates-title">Adult</div>
+          <div class="instr-rate-row"><span>1 Hour</span><span id="instrA1">$175</span></div>
+          <div class="instr-rate-row"><span>5 Lesson Package</span><span id="instrA5">$750</span></div>
+          <div class="instr-rate-row"><span>10 Lesson Package</span><span id="instrA10">$1,250</span></div>
+        </div>
+        <div class="instr-rates-group">
+          <div class="instr-rates-title">Junior <span style="font-weight:300;opacity:.5">(17 &amp; Under)</span></div>
+          <div class="instr-rate-row"><span>1 Hour</span><span id="instrJ1">$150</span></div>
+          <div class="instr-rate-row"><span>5 Lesson Package</span><span id="instrJ5">$675</span></div>
+          <div class="instr-rate-row"><span>10 Lesson Package</span><span id="instrJ10">$1,200</span></div>
+        </div>
+      </div>
+      <div class="instr-note" id="instrNote">Outdoor lessons available — email Sam for more info.</div>
+      <div class="rooms-nav">
+        <button class="menu-arrow" id="instrPrev" aria-label="Previous">&#8592;</button>
+        <div class="menu-dots" id="instrDots"></div>
+        <button class="menu-arrow" id="instrNext" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRIVING RANGE OVERLAY -->
+<div id="detailOverlay" role="dialog" aria-modal="true" aria-label="Driving Range">
+  <button class="detail-close" id="detailClose" aria-label="Close">✕</button>
+  <div class="detail-inner">
+    <div class="detail-img">
+      <img src="driving-range.png" alt="The Driving Range at No.1 Golf Lounge" />
+    </div>
+    <div class="detail-content">
+      <div class="detail-label"><span class="rule"></span> The Experience</div>
+      <h2 class="detail-title">The<br /><em>Driving</em><br />Range</h2>
+      <p class="detail-desc">The Driving Range at No.1 Golf Lounge features Golfzon GDR simulators designed for focused practice and realistic course play. This area is best suited for single player use and provides accurate ball data to support skill development and performance improvement.</p>
+      <div class="detail-pricing">
+        <div class="detail-pricing-row">
+          <span class="detail-pricing-label">Non-Peak Time</span>
+          <span class="detail-pricing-value">$30.00 / hr</span>
+        </div>
+        <div class="detail-pricing-row">
+          <span class="detail-pricing-label">Peak Time</span>
+          <span class="detail-pricing-value">$35.00 / hr</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVATE ROOMS OVERLAY -->
+<div id="roomsOverlay" role="dialog" aria-modal="true" aria-label="Private Rooms">
+  <button class="detail-close" id="roomsClose" aria-label="Close">✕</button>
+  <div class="detail-inner">
+    <div class="detail-img">
+      <img id="roomImg" src="room-premium1.png" alt="Premium Room 1" />
+    </div>
+    <div class="detail-content">
+      <div class="detail-label"><span class="rule"></span> Private Rooms</div>
+      <h2 class="detail-title" id="roomTitle">Premium<br /><em>Room 1</em></h2>
+      <p class="detail-desc" id="roomDesc">Premium Room 1 is our largest private simulator room at No.1 Golf Lounge. The room features a Golfzon Vision Plus simulator and accommodates up to six players. With space for approximately ten to twelve guests, it is ideal for group play, parties, and events. A television is included to enhance the overall experience.</p>
+      <div class="detail-pricing">
+        <div class="detail-pricing-row">
+          <span class="detail-pricing-label">Per Hour</span>
+          <span class="detail-pricing-value" id="roomPrice">$80.00 / hr</span>
+        </div>
+      </div>
+      <div class="rooms-nav">
+        <button class="menu-arrow" id="roomPrev" aria-label="Previous">&#8592;</button>
+        <div class="menu-dots" id="roomDots"></div>
+        <button class="menu-arrow" id="roomNext" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU OVERLAY -->
+<div id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="menu-close" id="menuClose" aria-label="Close">✕</button>
+  <div class="menu-overlay-inner">
+    <div class="menu-img-wrap" id="menuImgWrap">
+      <img id="menuImg" src="menu-food.png" alt="Food menu" />
+    </div>
+    <div class="menu-nav">
+      <button class="menu-arrow" id="menuPrev" aria-label="Previous">&#8592;</button>
+      <div class="menu-dots" id="menuDots"></div>
+      <button class="menu-arrow" id="menuNext" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Nav scroll behavior
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Hero image ken-burns
+  window.addEventListener('load', () => {
+    document.getElementById('heroBg').classList.add('loaded');
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Instructor overlay
+  const instructors = [
+    {
+      img: 'instructor-sam.png', name: 'Sam Jung', role: 'Director of Golf',
+      cert: 'PGA Associate Level 3',
+      email: 'Jungsamwork@gmail.com', insta: 'https://www.instagram.com/samjunggolf',
+      bio: 'Sam Jung is the Director of Golf at No.1 Golf Lounge, where performance, precision, and professionalism define the standard. With over 15 years of competitive experience at the highest levels of the game, Sam brings a rare combination of elite playing insight and disciplined coaching structure.\n\nHis background includes competing at a top-ranked Division I program and extensive experience across junior, collegiate, and professional golf throughout a lifelong pursuit of excellence.\n\nSam\'s coaching philosophy is results-driven and intentional. Every lesson is built around clear objectives, repeatable swing blueprints, and on-course decision-making that translates directly to lower scores.',
+      a1: '$175', a5: '$750', a10: '$1,250',
+      j1: '$150', j5: '$675', j10: '$1,200',
+      note: 'Outdoor lessons available — email Sam for more info.',
+    },
+    {
+      img: 'instructor-weiwei.png', name: 'WeiWei Gao', role: 'Golf Professional',
+      cert: 'PGA Associate Level 1',
+      email: 'goingmywei63@gmail.com', insta: 'https://www.instagram.com/going.my.wei/',
+      bio: 'WeiWei, a lifelong golfer, developed a passion for the sport at a young age, competing in various tournaments and winning multiple awards and accolades.\n\nA graduate of the University of Virginia, WeiWei was on the men\'s golf team from 2017–2021. He has a deep understanding of the sport and continues to play both for enjoyment and in competition while pursuing the PGA Tour.\n\nWeiWei is excited to help golfers of all skill levels improve their swing and technique.',
+      a1: '$150', a5: '$625', a10: '$1,000',
+      j1: '$125', j5: '$500', j10: '$750',
+      note: '',
+    },
+    {
+      img: 'instructor-jaehoon.png', name: 'Jaehoon Chung', role: 'Golf Professional',
+      cert: 'USGTF Certified Golf Instructor',
+      email: 'yekids@naver.com', insta: '',
+      bio: 'Jaehoon is a certified USGTF member with 15 years of golfing experience and 3 years of professional teaching experience in South Korea. He focuses on providing a stable and tailored learning environment for every student, believing that a solid foundation is the key to enjoying this lifelong sport.\n\nBy combining a deep understanding of the game with modern technology, Jaehoon helps golfers of all ages — from beginners to juniors — develop a swing that is both effective and comfortable.',
+      a1: '$135', a5: '$600', a10: '$950',
+      j1: '$110', j5: '$450', j10: '$700',
+      note: '',
+    },
+  ];
+  let instrPage = 0;
+  const instrOverlay = document.getElementById('instructorOverlay');
+  const instrPrev    = document.getElementById('instrPrev');
+  const instrNext    = document.getElementById('instrNext');
+  const instrDots    = document.getElementById('instrDots');
+
+  instructors.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'menu-dot' + (i === 0 ? ' active' : '');
+    instrDots.appendChild(d);
+  });
+
+  function setInstructor(n) {
+    instrPage = n;
+    const r = instructors[n];
+    document.getElementById('instrImg').src   = r.img;
+    document.getElementById('instrImg').alt   = r.name;
+    document.getElementById('instrName').textContent = r.name;
+    document.getElementById('instrRole').textContent = r.role;
+    document.getElementById('instrCert').textContent = r.cert;
+    document.getElementById('instrBio').textContent = r.bio;
+    const emailEl = document.getElementById('instrEmail');
+    emailEl.textContent = r.email; emailEl.href = 'mailto:' + r.email;
+    const instaEl = document.getElementById('instrInsta');
+    if (r.insta) { instaEl.href = r.insta; instaEl.style.display = ''; }
+    else { instaEl.style.display = 'none'; }
+    document.getElementById('instrA1').textContent  = r.a1;
+    document.getElementById('instrA5').textContent  = r.a5;
+    document.getElementById('instrA10').textContent = r.a10;
+    document.getElementById('instrJ1').textContent  = r.j1;
+    document.getElementById('instrJ5').textContent  = r.j5;
+    document.getElementById('instrJ10').textContent = r.j10;
+    const noteEl = document.getElementById('instrNote');
+    noteEl.textContent = r.note; noteEl.style.display = r.note ? '' : 'none';
+    instrDots.querySelectorAll('.menu-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+    instrPrev.disabled = n === 0;
+    instrNext.disabled = n === instructors.length - 1;
+  }
+
+  function openInstructor(n) {
+    setInstructor(n);
+    instrOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeInstructor() {
+    instrOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-instructor]').forEach(el => {
+    el.addEventListener('click', () => openInstructor(+el.dataset.instructor));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openInstructor(+el.dataset.instructor); });
+  });
+  document.getElementById('instructorClose').addEventListener('click', closeInstructor);
+  instrOverlay.addEventListener('click', e => { if (e.target === instrOverlay) closeInstructor(); });
+  instrPrev.addEventListener('click', () => setInstructor(instrPage - 1));
+  instrNext.addEventListener('click', () => setInstructor(instrPage + 1));
+  document.addEventListener('keydown', e => {
+    if (!instrOverlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeInstructor();
+    if (e.key === 'ArrowLeft'  && instrPage > 0) setInstructor(instrPage - 1);
+    if (e.key === 'ArrowRight' && instrPage < instructors.length - 1) setInstructor(instrPage + 1);
+  });
+
+  // Private rooms overlay
+  const rooms = [
+    {
+      img:   'room-premium1.png',
+      alt:   'Premium Room 1',
+      title: 'Premium<br /><em>Room 1</em>',
+      desc:  'Premium Room 1 is our largest private simulator room at No.1 Golf Lounge. The room features a Golfzon Vision Plus simulator and accommodates up to six players. With space for approximately ten to twelve guests, it is ideal for group play, parties, and events. A television is included to enhance the overall experience.',
+      price: '$80.00 / hr',
+    },
+    {
+      img:   'room-2-5.png',
+      alt:   'Private Room 2 & 3',
+      title: 'Private Rooms<br /><em>2 &amp; 3</em>',
+      desc:  'Private Rooms 2 and 3 offer a cozy and comfortable simulator experience at No.1 Golf Lounge. Each room features the Golfzon Vision Plus simulator and accommodates up to six players, with space for up to eight guests.',
+      price: '$60.00 / hr',
+    },
+    {
+      img:   'room-3-4.png',
+      alt:   'Private Room 4 & 5',
+      title: 'Private Rooms<br /><em>4 &amp; 5</em>',
+      desc:  'Private Rooms 4 and 5 offer a cozy and comfortable simulator experience at No.1 Golf Lounge. Each room features the Golfzon Vision Plus simulator and accommodates up to six players, with space for up to eight guests. These rooms are also suitable for left-handed players.',
+      price: '$60.00 / hr',
+    },
+    {
+      img:   'room-bay6.png',
+      alt:   'Premium Bay 6',
+      title: 'Premium<br /><em>Bay 6</em>',
+      desc:  'Premium Bay 6 offers an open simulator experience at No.1 Golf Lounge. The bay features the Golfzon Vision Plus simulator and accommodates up to six players. Located near the bar, the open layout and additional space make it well suited for larger groups and social gatherings.',
+      price: '$80.00 / hr',
+    },
+  ];
+  let roomPage = 0;
+  const roomsOverlay = document.getElementById('roomsOverlay');
+  const roomImg      = document.getElementById('roomImg');
+  const roomTitle    = document.getElementById('roomTitle');
+  const roomDesc     = document.getElementById('roomDesc');
+  const roomPrice    = document.getElementById('roomPrice');
+  const roomPrev     = document.getElementById('roomPrev');
+  const roomNext     = document.getElementById('roomNext');
+  const roomDots     = document.getElementById('roomDots');
+
+  rooms.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'menu-dot' + (i === 0 ? ' active' : '');
+    roomDots.appendChild(d);
+  });
+
+  function setRoom(n) {
+    roomPage = n;
+    const r = rooms[n];
+    roomImg.src = r.img;
+    roomImg.alt = r.alt;
+    roomTitle.innerHTML = r.title;
+    roomDesc.textContent = r.desc;
+    roomPrice.textContent = r.price;
+    roomDots.querySelectorAll('.menu-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+    roomPrev.disabled = n === 0;
+    roomNext.disabled = n === rooms.length - 1;
+  }
+
+  function openRooms(n = 0) {
+    setRoom(n);
+    roomsOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeRooms() {
+    roomsOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('privateRoomsCard').addEventListener('click', () => openRooms(0));
+  document.getElementById('privateRoomsCard').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openRooms(0); });
+  document.getElementById('roomsClose').addEventListener('click', closeRooms);
+  roomsOverlay.addEventListener('click', (e) => { if (e.target === roomsOverlay) closeRooms(); });
+  roomPrev.addEventListener('click', () => setRoom(roomPage - 1));
+  roomNext.addEventListener('click', () => setRoom(roomPage + 1));
+  document.addEventListener('keydown', (e) => {
+    if (!roomsOverlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeRooms();
+    if (e.key === 'ArrowLeft'  && roomPage > 0) setRoom(roomPage - 1);
+    if (e.key === 'ArrowRight' && roomPage < rooms.length - 1) setRoom(roomPage + 1);
+  });
+
+  // Driving range detail overlay
+  const detailOverlay = document.getElementById('detailOverlay');
+  function openDetail() {
+    detailOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDetail() {
+    detailOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('drivingRangeCard').addEventListener('click', openDetail);
+  document.getElementById('drivingRangeCard').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openDetail(); });
+  document.getElementById('detailClose').addEventListener('click', closeDetail);
+  detailOverlay.addEventListener('click', (e) => { if (e.target === detailOverlay) closeDetail(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && detailOverlay.classList.contains('open')) closeDetail(); });
+
+  // Menu overlay
+  const menuPages = [
+    { src: 'menu-food.png',   label: 'Food' },
+    { src: 'menu-drinks.png', label: 'Drinks' },
+  ];
+  let menuPage = 0;
+  const overlay  = document.getElementById('menuOverlay');
+  const menuImg  = document.getElementById('menuImg');
+  const menuPrev = document.getElementById('menuPrev');
+  const menuNext = document.getElementById('menuNext');
+  const menuDots = document.getElementById('menuDots');
+
+  // Build dots
+  menuPages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'menu-dot' + (i === 0 ? ' active' : '');
+    menuDots.appendChild(d);
+  });
+
+  function setMenuPage(n) {
+    menuPage = n;
+    menuImg.src = menuPages[n].src;
+    menuImg.alt = menuPages[n].label + ' menu';
+    menuDots.querySelectorAll('.menu-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+    menuPrev.disabled = n === 0;
+    menuNext.disabled = n === menuPages.length - 1;
+  }
+
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    setMenuPage(0);
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeMenu(); });
+  menuPrev.addEventListener('click', () => setMenuPage(menuPage - 1));
+  menuNext.addEventListener('click', () => setMenuPage(menuPage + 1));
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'ArrowLeft'  && menuPage > 0) setMenuPage(menuPage - 1);
+    if (e.key === 'ArrowRight' && menuPage < menuPages.length - 1) setMenuPage(menuPage + 1);
+  });
+  function closeMenu() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Form submit
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Message Sent';
+    btn.style.opacity = '.6';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
