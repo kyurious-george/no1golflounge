@@ -23,7 +23,7 @@
       --border-dark: rgba(0,0,0,.12);
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Inter', system-ui, sans-serif;
-      --nav-h: 80px;
+      --nav-h: 100px;
     }
 
     html { scroll-behavior: smooth; }
@@ -71,7 +71,7 @@
       backdrop-filter: blur(8px);
     }
     .nav-logo { display: flex; align-items: center; }
-    .nav-logo-img { height: 48px; width: auto; display: block; object-fit: contain; }
+    .nav-logo-img { height: 64px; width: auto; display: block; object-fit: contain; }
     .nav-links {
       display: flex; gap: 36px; list-style: none;
       position: absolute; left: 50%; transform: translateX(-50%);
@@ -590,6 +590,8 @@
       .nav-links { display: none; }
     }
     @media (max-width: 900px) {
+      #nav { --nav-h: 80px; }
+      .nav-logo-img { height: 48px; }
       .section { padding: 80px 28px; }
       #nav { padding: 0 28px; }
       .hero-content { padding: 0 28px 56px; }
@@ -774,10 +776,9 @@
       <div>
         <div class="bar-overline">
           <span class="rule"></span>
-          <span class="label">Full Service Bar</span>
         </div>
         <h2 class="bar-headline">Crafted<br /><em>drinks,</em><br />elevated<br />nights</h2>
-        <p class="bar-text">Our full-service bar pairs premium top-shelf spirits with handcrafted cocktails designed to complement the game. Order from the bay and let service come to you — or settle in at the bar and catch your favorite sports team on one of our big screens.</p>
+        <p class="bar-text">No tee time required — our full-service bar and kitchen welcome you in, pouring premium spirits and handcrafted cocktails alongside a menu built to complement the game. Order from the bay and let service come to you, or settle in at the bar and catch your favorite sports team on one of our big screens.</p>
       </div>
       <div>
         <div class="bar-offerings">
@@ -901,7 +902,6 @@
         </div>
        
       </div>
-      <a href="https://clients.uschedule.com/no1golflounge/booking" target="_blank" class="btn btn--outline" style="margin-top: 40px; display: inline-block;">View All Events</a>
     </div>
     <div class="events-aside reveal reveal-delay-1">
       <div class="events-quote">"Good games. Great nights."</div>
@@ -931,7 +931,7 @@
           <div class="info-item-label">Contact</div>
           <div class="info-item-val">
             <a href="tel:5715914455" style="display:block;">571-591-4455</a>
-            <a href="mailto:no1golflounge@gmail.com" style="display:block; font-size:14px; color:var(--gray-600);">no1golflounge@gmail.com</a>
+            <a href="mailto:no1golflounge@gmail.com" style="display:block;">no1golflounge@gmail.com</a>
           </div>
         </div>
         <div class="info-item">
@@ -972,7 +972,6 @@
             <option value="">Select an option</option>
             <option>Bay Reservation</option>
             <option>Membership Information</option>
-            <option>Golf Lessons</option>
             <option>Private Event</option>
             <option>League Registration</option>
             <option>General Inquiry</option>
